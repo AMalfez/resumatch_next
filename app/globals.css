@@ -1,26 +1,259 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Professional teal-blue color scheme */
+    --background: 210 20% 98%;
+    --foreground: 220 15% 15%;
+
+    /* Card styling */
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    /* Teal-blue primary color - professional yet modern */
+    --primary: 194 65% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 194 55% 52%;
+    --primary-glow: 194 70% 60%;
+
+    /* Complementary accent - deeper teal */
+    --accent: 186 55% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Secondary - subtle gray-blue */
+    --secondary: 210 25% 92%;
+    --secondary-foreground: 220 15% 25%;
+
+    /* Muted states */
+    --muted: 210 20% 94%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Success state for uploads */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    /* Border and input */
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 194 65% 42%;
+
+    /* Subtle gradient for hero section */
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(210 25% 98%),
+      hsl(194 30% 96%),
+      hsl(210 25% 98%)
+    );
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 20% 99%));
+
+    /* Elegant shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(30, 65, 90, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(30, 65, 90, 0.08),
+      0 2px 4px -1px rgba(30, 65, 90, 0.04);
+    --shadow-lg: 0 10px 15px -3px rgba(30, 65, 90, 0.1),
+      0 4px 6px -2px rgba(30, 65, 90, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(30, 65, 90, 0.1),
+      0 10px 10px -5px rgba(30, 65, 90, 0.04);
+    --shadow-glow: 0 0 20px rgba(44, 153, 179, 0.15);
+
+    /* Smooth transitions */
+    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 210 20% 98%;
+    --card: 220 18% 12%;
+    --card-foreground: 210 20% 98%;
+    --primary: 194 70% 48%;
+    --primary-foreground: 220 20% 10%;
+    --primary-light: 194 65% 55%;
+    --primary-glow: 194 75% 62%;
+    --accent: 186 60% 45%;
+    --accent-foreground: 220 20% 10%;
+    --secondary: 220 20% 16%;
+    --secondary-foreground: 210 20% 90%;
+    --muted: 220 18% 18%;
+    --muted-foreground: 210 15% 55%;
+    --popover: 220 18% 12%;
+    --popover-foreground: 210 20% 98%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+    --border: 220 18% 20%;
+    --input: 220 18% 20%;
+    --ring: 194 70% 48%;
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(220 20% 10%),
+      hsl(220 22% 12%),
+      hsl(220 20% 10%)
+    );
+    --gradient-card: linear-gradient(
+      145deg,
+      hsl(220 18% 13%),
+      hsl(220 20% 14%)
+    );
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4),
+      0 2px 4px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5),
+      0 4px 6px -2px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6),
+      0 10px 10px -5px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 30px rgba(44, 153, 179, 0.25);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+/* Custom animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(44, 153, 179, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px 10px rgba(44, 153, 179, 0);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Smooth transitions for interactive elements */
+button,
+a,
+input,
+textarea {
+  transition: all var(--transition-smooth);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.7);
+}
+
+@layer base {
+  [data-debug-wrapper="true"] {
+    display: contents !important;
+  }
+
+  [data-debug-wrapper="true"] > * {
+    margin-left: inherit;
+    margin-right: inherit;
+    margin-top: inherit;
+    margin-bottom: inherit;
+    padding-left: inherit;
+    padding-right: inherit;
+    padding-top: inherit;
+    padding-bottom: inherit;
+    column-gap: inherit;
+    row-gap: inherit;
+    gap: inherit;
+    border-left-width: inherit;
+    border-right-width: inherit;
+    border-top-width: inherit;
+    border-bottom-width: inherit;
+    border-left-style: inherit;
+    border-right-style: inherit;
+    border-top-style: inherit;
+    border-bottom-style: inherit;
+    border-left-color: inherit;
+    border-right-color: inherit;
+    border-top-color: inherit;
+    border-bottom-color: inherit;
+  }
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #0f0f10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
